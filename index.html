@@ -1,13 +1,332 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="vi"><head><meta charset="utf-8">
 <title>Khối lượng kỹ thuật PC Cao Bằng</title>
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbxkpPa2zvcupUsXfGHSYBae4-ohQX_C-MP-7eeSs0C9-l-f8ZxQYVocwv1NOQ_Wts19oQ/exec">
-</head>
-<body style="font-family:Arial;text-align:center;padding:40px">
-<p>Đang chuyển đến trang nhập khối lượng kỹ thuật...</p>
-<p><a href="https://script.google.com/macros/s/AKfycbxkpPa2zvcupUsXfGHSYBae4-ohQX_C-MP-7eeSs0C9-l-f8ZxQYVocwv1NOQ_Wts19oQ/exec">Bấm vào đây nếu trang không tự chuyển</a></p>
-</body>
-</html>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#0b5c9e;--ink:#12304a;--mu:#4a6278;--ln:#d3dfe9;--bg:#eaf0f6;--sf:#e3ecf5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.2}h2{font-size:20px;line-height:1.3}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--sf);font-weight:600;cursor:pointer}
+button.ch{background:var(--b);color:#fff}button.nho{min-height:44px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid #8299ad;border-radius:8px;background:#fff}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--b);margin:0;flex:none}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #f0a000;outline-offset:2px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}label.tick{flex-direction:row;align-items:center;gap:10px;font-weight:400;font-size:15px;min-height:44px}
+.hop{background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gian{justify-content:space-between}
+.mo{color:var(--mu);font-size:14px}
+.bao{padding:12px 14px;border-radius:8px;background:#fff0c2;color:#4d3800}.loi{background:#fbe3dc;color:#7c260f}.tot{background:#d9ebf9;color:#0a3f6c}
+.tt{display:inline-block;padding:3px 10px;border-radius:6px;font-weight:600;font-size:14px;background:var(--sf)}
+.tt.kpk{background:#d9ebf9}.tt.gui,.tt.xacnhan{background:#fff0c2;color:#4d3800}.tt.duyet{background:#d9ebf9;color:#0a3f6c}.tt.tralai,.tt.chua{background:#8f2d13;color:#fff}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--ln);vertical-align:top}thead th{font-size:14px;color:var(--mu)}.so{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media(max-width:700px){h1{font-size:23px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--ln)}.stack td,.stack th{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;border:0;padding:3px 0;text-align:left}.stack td::before,.stack th::before{content:attr(data-l);color:var(--mu);font-size:14px;font-weight:400}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.vai{background:#ffd34d;color:#3d2c00;padding:10px 24px}.vai label{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}.vai select{width:auto;max-width:100%}
+.dau{background:var(--b);color:#fff;padding:24px}.dau .hang{max-width:1240px;margin:auto}.vai .hang{max-width:1240px;margin:auto}.dau select{width:auto;color:var(--ink)}
+main{max-width:1288px;margin:auto;padding:24px;display:flex;flex-direction:column;gap:20px}
+</style>
+<header class="dau"><div class="hang gian"><div><h1>Khối lượng kỹ thuật PC Cao Bằng</h1><p id="phu"></p></div><div class="hang" id="trong" hidden><label for="ky">Kỳ báo cáo<select id="ky"></select></label><button type="button" data-act="mo-doi" style="align-self:end;color:var(--ink)">Đổi mật khẩu</button><button type="button" data-act="thoat" style="align-self:end;color:var(--ink)">Đăng xuất</button></div></div></header>
+<style>
+.tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tab button[aria-pressed=true]{background:var(--b);color:#fff}
+.bieu{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;align-items:end}.bieu .rong{grid-column:1/-1}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.to{font-size:38px;font-weight:700;color:var(--b);line-height:1.1}
+.thanh{display:grid;grid-template-columns:104px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:14px}.thanh i{display:block;height:14px;background:var(--b);border-radius:3px}
+#tb{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;z-index:5}#tb:empty{display:none}
+.duong{overflow-wrap:anywhere;font-weight:600}
+</style>
+<main id="m"></main>
+<style>.mc{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.mc button{padding:0;background:none;border:1px solid var(--ln);overflow:hidden;width:min(100%,360px)}.mc img{display:block;width:100%}.xemanh{display:block;padding:12px 16px}dialog{border:0;border-radius:12px;padding:16px;width:min(96vw,1640px);max-height:94vh;color:var(--ink)}dialog::backdrop{background:#0b2237cc}dialog img{display:block;width:100%;margin-top:12px}</style>
+<dialog id="lon" aria-label="Ảnh minh chứng"><button type="button" class="ch" data-act="dong-lon">Đóng</button><img alt="Ảnh chụp màn hình thư mục trên máy chủ"></dialog>
+<div id="tb" role="status" aria-live="polite"></div>
+<script>
+{
+/* ===== PHẦN 1. QUY TẮC XỬ LÝ (dùng lại cho bản chính thức) ===== */
+const LOAI={cay:'Chặt, tỉa cây',flycam:'Bay flycam',tiepdia:'Đo tiếp địa'};
+const TT={nhap:'Đang nhập',gui:'Chờ lãnh đạo xác nhận',xacnhan:'Chờ Phòng Kỹ thuật duyệt',duyet:'Đã duyệt, đã khóa',tralai:'Bị trả lại'};
+const COT={cay:['Đoạn tuyến / vị trí','Ngày thực hiện','Số PCT/LCT','Người / tổ thực hiện','Số lượng (cây)','Loại cây / kích thước','Ghi chú','Còn tồn tại'],flycam:['Tuyến / đoạn đường dây','Chiều dài (km)','Ghi chú'],tiepdia:['Tên vị trí đo','Trị số (Ω)','Ngày đo','Số biên bản','Ghi chú']};
+const TINH={chua:'Chưa có kết quả đo',vuot:'Vượt ngưỡng',hong:'Tiếp địa bất thường, hư hỏng',cu:'Đo trước năm 2023'};
+const CHINH=['Trạm biến áp','Máy cắt/Recloser','LBS','Dao cách ly (DCL)','Dao phụ tải (DPT)'];
+/* Ngưỡng cảnh báo lấy theo file tổng hợp tiếp địa: TBA/LBS/MC > 10 Ω, còn lại > 30 Ω */
+const nguong=nhom=>['Trạm biến áp','Máy cắt/Recloser','LBS'].includes(nhom)?10:30;
+let KY=['2026-12','2026-11','2026-10','2026-09','2026-08','2026-07'];const CUOI_CU='2026-10';
+let H,S,DV=[];
+const cu=ky=>ky<=CUOI_CU;
+const homNay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const cuoiKy=ky=>ky+'-'+new Date(+ky.slice(0,4),+ky.slice(5),0).getDate();
+const ngayVN=s=>s?s.split('-').reverse().join('/'):'',chuan=s=>String(s||'').normalize('NFC').replace(/\s+/g,' ').trim(),so=(n,k=2)=>(+(+n||0).toFixed(k)).toLocaleString('vi-VN');
+const tth=(dv,ky)=>cu(ky)?{tt:'duyet'}:S.tt[dv+'|'+ky]||{tt:'nhap'};
+const dongCua=(dv,ky,loai)=>(cu(ky)?H[loai]||[]:S.dong).filter(d=>!d.huy&&d.dv===dv&&d.ky===ky&&d.loai===loai);
+const suaDuoc=t=>t==='nhap'||t==='tralai';
+const bayCua=(dv,ky)=>(cu(ky)?H.bay:S.bay)[dv+'|'+ky]||{};
+const doVT=(id,ky)=>S.dong.filter(d=>!d.huy&&d.vt===id&&(!ky||d.ky<=ky)).sort((a,b)=>a.ngay.localeCompare(b.ngay)).pop();
+const tinhVT=(v,ky)=>{const d=doVT(v.id,ky);return d?(d.gt>nguong(v.nhom)?'vuot':'dat'):v.tt};
+/* Số phiếu: 1670/2026/ĐLBG, LCT1251/2026/ĐLBlm, "LCT số: 2231/2026/ĐLTK"; một ô có thể ghi nhiều phiếu */
+function docPhieu(s,ma,ngay){
+  s=chuan(s);if(!s)return{loi:'thiếu số PCT/LCT'};
+  const m=[...s.matchAll(/(\d+)\s*\/\s*(\d{4})\s*\/\s*([^\s,;/]+)/g)],n=+(ngay||'').slice(0,4);
+  if(!m.length)return{loi:`số PCT/LCT chưa đúng mẫu, ví dụ LCT1251/2026/${ma}`};
+  for(const x of m){if(x[3].toLowerCase()!==ma.toLowerCase())return{loi:`phiếu ghi mã ${x[3]}, không phải mã ${ma} của đơn vị`};if(n&&(+x[2]>n||+x[2]<n-1))return{loi:`năm trên phiếu (${x[2]}) không khớp ngày thực hiện`}}
+  const l=/PCT/i.test(s)?'PCT':/LCT|L[ệeê]nh/i.test(s)?'LCT':'';
+  return{chu:m.map(x=>`${l}${x[1]}/${x[2]}/${ma}`).join('; ')};
+}
+function kiemTra(dv,ky,d){
+  const l=[],nguyen=v=>/^\d+$/.test(String(v));
+  if(d.loai!=='flycam'){
+    if(!/^\d{4}-\d\d-\d\d$/.test(d.ngay||''))l.push('ngày chưa đúng');
+    else if(d.ngay>homNay())l.push('ngày ở tương lai');
+    else if(d.ngay>cuoiKy(ky))l.push('ngày sau kỳ báo cáo');
+  }
+  if(d.loai!=='tiepdia'&&!d.doan)l.push('thiếu đoạn đường dây');
+  if(d.loai==='cay'){
+    if(!nguyen(d.sl)||+d.sl===0)l.push('số lượng phải là số nguyên lớn hơn 0');
+    if(d.con!==''&&!nguyen(d.con))l.push('còn tồn tại phải là số nguyên');
+    if(!d.loaicay)l.push('thiếu loại cây');
+    const p=docPhieu(d.phieu,H.ma[dv],d.ngay);if(p.loi)l.push(p.loi);else d.phieu=p.chu;
+  }
+  if(d.loai==='flycam'&&!(d.km>0&&d.km<1000))l.push('chiều dài phải là số km lớn hơn 0');
+  if(d.loai==='tiepdia'){
+    if(d.vt){const v=H.vt.find(x=>x.id===d.vt);if(!v||v.dv!==dv)l.push('vị trí không thuộc đơn vị');else{d.ten=v.ten;d.nhom=v.nhom}}
+    else if(!d.ten||!d.nhom)l.push('thiếu tên vị trí hoặc nhóm thiết bị');
+    if(!(d.gt>0&&isFinite(d.gt)))l.push('trị số đo phải là số lớn hơn 0');
+  }
+  return l;
+}
+const mcCua=(dv,ky,l)=>S.mc[[dv,ky,l].join('|')],thieuMC=(dv,ky)=>Object.keys(LOAI).filter(l=>dongCua(dv,ky,l).length&&!mcCua(dv,ky,l));
+const tom=d=>d.loai==='tiepdia'?`${d.ten}: ${so(d.gt)} Ω`:d.loai==='cay'?`${d.doan}: ${d.sl} cây, ${d.phieu}`:`${d.doan}: ${so(d.km)} km`;
+function xuLy(u,viec,a){
+  const can=(ok,x)=>{if(!ok)throw Error(x)},dv=u.vt==='pkt'?a.dv:u.dv,k=dv+'|'+a.ky,t=tth(dv,a.ky).tt;
+  const ghi=x=>S.log.unshift({luc:new Date().toISOString(),ai:u.ten,dv,ky:a.ky,nd:x}),dat=(tt,lyDo='')=>{S.tt[k]={tt,lyDo}};
+  if(viec==='thumuc'){can(u.vt==='pkt','Chỉ Phòng Kỹ thuật được khai báo thư mục.');for(const l in LOAI)S.tm[l]=chuan(a.v[l]);S.log.unshift({luc:new Date().toISOString(),ai:u.ten,dv:'',ky:a.ky,nd:'Khai báo lại thư mục máy chủ'});return}
+  can(!cu(a.ky),'Tháng này lấy từ file tổng hợp cũ nên không sửa ở đây.');
+  if(viec==='luu'){
+    can(u.vt==='nhap','Chỉ người nhập của đơn vị mới được ghi số liệu.');can(suaDuoc(t),'Tháng này đã gửi duyệt nên không sửa được.');
+    const c=a.d.id&&S.dong.find(x=>x.id===a.d.id);can(!a.d.id||(c&&c.dv===dv&&c.ky===a.ky&&!c.huy),'Không tìm thấy dòng này trong số liệu của đơn vị.');
+    can(!c||c.loai===a.d.loai,'Loại công việc không khớp.');can(LOAI[a.d.loai],'Loại công việc không đúng.');const d={...a.d,dv,ky:a.ky},l=kiemTra(dv,a.ky,d);can(!l.length,'Chưa lưu được: '+l.join('; ')+'.');
+    if(c){const tr=tom(c);Object.assign(c,d);ghi(`Sửa ${LOAI[d.loai]}: ${tr} → ${tom(c)}`)}else{d.id='d'+(++S.so);S.dong.push(d);ghi(`Thêm ${LOAI[d.loai]}: ${tom(d)}`)}
+  }else if(viec==='huy'){
+    const d=S.dong.find(x=>x.id===a.id);can(u.vt==='nhap'&&d&&d.dv===dv,'Dòng này không thuộc đơn vị.');can(suaDuoc(t),'Tháng này đã gửi duyệt nên không hủy được.');d.huy=true;ghi(`Hủy ${LOAI[d.loai]}: ${tom(d)}`);
+  }else if(viec==='bay'){
+    can(u.vt==='nhap'&&suaDuoc(t),'Không sửa được ở trạng thái hiện tại.');can(a.v.anh===''||/^\d+$/.test(a.v.anh),'Số ảnh, video phải là số nguyên.');S.bay[k]=a.v;ghi(`Flycam: ${a.v.tt}, ${a.v.anh||'chưa báo'} ảnh và video, văn bản: ${a.v.vb||'chưa có'}`);
+  }else if(viec==='mc'){
+    can(u.vt==='nhap'&&suaDuoc(t),'Tháng này đã gửi duyệt nên không đổi minh chứng được.');
+    const kk=[dv,a.ky,a.loai].join('|'),tr=Object.entries(S.mc).find(([x,v])=>x!==kk&&v.bam===a.bam);
+    can(!tr,'Ảnh này đã dùng làm minh chứng cho '+(tr?tr[0].split('|')[0]+', '+LOAI[tr[0].split('|')[2]].toLowerCase()+', '+kyVN(tr[0].split('|')[1]).toLowerCase():'')+'.');
+    ghi((S.mc[kk]?'Thay':'Tải')+' ảnh minh chứng '+LOAI[a.loai].toLowerCase());S.mc[kk]={anh:a.anh,bam:a.bam,luc:new Date().toISOString()};
+  }else if(viec==='gui'){
+    can(u.vt==='nhap'&&suaDuoc(t),'Không gửi được ở trạng thái hiện tại.');const n=Object.keys(LOAI).some(l=>dongCua(dv,a.ky,l).length),th=thieuMC(dv,a.ky);can(!th.length,'Chưa gửi được, còn thiếu ảnh minh chứng cho: '+th.map(l=>LOAI[l].toLowerCase()).join(', ')+'.');dat('gui');S.tt[k].khong=!n;ghi(n?'Gửi số liệu tháng để xác nhận':'Báo không phát sinh khối lượng trong tháng');
+  }else if(viec==='xacnhan'){
+    can(u.vt==='lanhdao'&&t==='gui','Không xác nhận được ở trạng thái hiện tại.');S.tt[k].tt='xacnhan';ghi('Lãnh đạo đơn vị xác nhận số liệu');
+  }else if(viec==='duyet'){
+    can(u.vt==='pkt'&&t==='xacnhan','Đơn vị chưa xác nhận xong.');S.tt[k].tt='duyet';ghi('Phòng Kỹ thuật duyệt và khóa số liệu');
+  }else if(viec==='tralai'){
+    can((u.vt==='lanhdao'&&t==='gui')||(u.vt==='pkt'&&(t==='xacnhan'||t==='duyet')),'Không trả lại được ở trạng thái hiện tại.');can(chuan(a.lyDo),'Cần ghi lý do trả lại.');dat('tralai',chuan(a.lyDo));ghi('Trả lại, lý do: '+chuan(a.lyDo));
+  }else throw Error('Việc này chưa được hỗ trợ.');
+}
+function tong(dv,ky){
+  const c=dongCua(dv,ky,'cay'),f=dongCua(dv,ky,'flycam'),b=bayCua(dv,ky),q=H.tq[dv],vt=H.vt.filter(v=>v.dv===dv),n={chua:0,vuot:0,hong:0,cu:0,dat:0};
+  let them=0;for(const v of vt){n[tinhVT(v,ky)]++;if(v.gt==null&&CHINH.includes(v.nhom)&&doVT(v.id,ky))them++}
+  return{cay:c.reduce((s,d)=>s+ +d.sl,0),con:c.reduce((s,d)=>s+(+d.con||0),0),km:cu(ky)?+b.km||0:f.reduce((s,d)=>s+d.km,0),anh:+b.anh||0,do:dongCua(dv,ky,'tiepdia').length,tongTB:q?.tong||0,da:(q?.da||0)+them,...n};
+}
+function canhBao(dv,ky){
+  const r=[],c=dongCua(dv,ky,'cay'),f=dongCua(dv,ky,'flycam'),b=bayCua(dv,ky),dem={};
+  c.forEach(d=>{const k=d.ngay+'|'+chuan(d.doan).toLowerCase();dem[k]=(dem[k]||0)+1});
+  const tr=Object.values(dem).filter(n=>n>1).length;if(tr)r.push(tr+' trường hợp trùng ngày và đoạn tuyến');
+  const ng=c.filter(d=>d.ngay.slice(0,7)!==ky);if(ng.length)r.push(ng.length+' dòng có ngày ngoài kỳ ('+ng.slice(0,3).map(d=>ngayVN(d.ngay)).join(', ')+')');
+  const ph=c.filter(d=>!d.phieu).length;if(ph)r.push(ph+' dòng chưa có PCT/LCT');
+  if(!cu(ky)){const th=thieuMC(dv,ky);if(th.length)r.push('thiếu ảnh minh chứng: '+th.map(l=>LOAI[l].toLowerCase()).join(', '))}
+  if(f.length&&!b.anh)r.push('flycam chưa báo số ảnh, video');
+  if(cu(ky)&&f.length){const k=f.reduce((s,d)=>s+d.km,0);if(b.km&&Math.abs(k-b.km)>.02)r.push(`km flycam lệch: tổng hợp ${so(b.km)}, chi tiết ${so(k)}`)}
+  return r;
+}
+
+/* ===== PHẦN 2. GIAO DIỆN ===== */
+const TEN_TM={cay:'báo cáo chặt tỉa cây',flycam:'báo cáo bay flycam',tiepdia:'báo cáo đo tiếp địa'};
+const $=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let hen,ui={vt:'pkt',dv:'Bảo Lâm',ky:'2026-10',loai:'cay',sua:null,dan:null,xem:null,tra:null,nhatky:false,vtri:null,loc:{tt:'',nhom:'',tim:''},hien:30};
+const U=()=>({vt:ui.vt,dv:ui.dv,ten:ui.ten});
+const bao=(x,loi)=>{const e=document.createElement('div');e.className='bao '+(loi?'loi':'tot');e.textContent=x;$('tb').replaceChildren(e);clearTimeout(hen);hen=setTimeout(()=>$('tb').replaceChildren(),loi?9000:4000)};
+/* ===== DÁN LINK /exec CỦA APPS SCRIPT VÀO GIỮA HAI DẤU NHÁY Ở DÒNG DƯỚI ===== */
+const LINK='https://script.google.com/macros/s/AKfycbxkpPa2zvcupUsXfGHSYBae4-ohQX_C-MP-7eeSs0C9-l-f8ZxQYVocwv1NOQ_Wts19oQ/exec';
+const may=async(ham,...a)=>{
+  if(!/^https:.*\/exec$/.test(LINK.trim())&&!/^http:..localhost/.test(LINK))throw Error('Chưa dán link /exec vào tệp index.html.');
+  let r;try{r=await(await fetch(LINK.trim(),{method:'POST',credentials:'omit',body:JSON.stringify([ham,a])})).json()}catch{throw Error('Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.')}
+  if(r.loi==='HET_PHIEN'){dangNhapLai('Phiên làm việc đã hết. Hãy đăng nhập lại.');throw Error('Phiên làm việc đã hết.')}
+  if(r.loi)throw Error(r.loi);return r;
+};
+let phien='';const luuPhien=x=>{phien=x;try{x?sessionStorage.setItem('phien',x):sessionStorage.removeItem('phien')}catch{}};
+const goi=async(v,a)=>{bao('Đang xử lý…');const r=await may('lamViec',phien,v,a);S=r.S;return r.kq},layAnh=async(m,dv,l)=>m.anh||(bao('Đang tải ảnh…'),(await may('xemAnh',phien,dv,ui.ky,l)).anh);
+function dangNhapLai(x){luuPhien('');H=null;$('trong').hidden=true;$('phu').textContent='';$('m').innerHTML=`<form class="hop" id="dn" style="width:min(100%,420px);margin:24px auto"><h2>Đăng nhập</h2>${x?`<div class="bao">${esc(x)}</div>`:''}<label for="n-ten">Tên đăng nhập<input id="n-ten" autocomplete="username" autocapitalize="none" required></label><label for="n-mk">Mật khẩu<input id="n-mk" type="password" autocomplete="current-password" required></label><button class="ch">Đăng nhập</button></form>`}
+function hopDoi(bb,x=''){$('m').innerHTML=`<form class="hop" id="dmk" style="width:min(100%,420px);margin:24px auto"><h2>Đổi mật khẩu</h2>${bb?'<p>Đây là lần đăng nhập đầu, hãy đặt mật khẩu riêng.</p>':''}<label for="n-cu">Mật khẩu hiện tại<input id="n-cu" type="password" autocomplete="current-password" value="${esc(x)}" required></label><label for="n-m1">Mật khẩu mới, ít nhất 8 ký tự<input id="n-m1" type="password" autocomplete="new-password" minlength="8" required></label><label for="n-m2">Nhập lại mật khẩu mới<input id="n-m2" type="password" autocomplete="new-password" required></label><div class="hang"><button class="ch">Đổi mật khẩu</button>${bb?'':'<button type="button" data-act="thoi-doi">Thôi</button>'}</div></form>`}
+async function vao(){$('m').innerHTML='<p>Đang tải số liệu…</p>';const r=await may('taiDuLieu',phien);H=r.H;S=r.S;KY=r.ky;DV=Object.keys(H.ma);Object.assign(ui,{vt:r.u.vt,dv:r.u.dv||DV[0],ten:r.u.ten,ky:KY[0]});$('ky').innerHTML=KY.map(k=>`<option value="${k}">${kyVN(k)}</option>`).join('');$('trong').hidden=false;ve()}
+document.addEventListener('submit',async e=>{
+  const f=e.target,n=f.querySelector('button.ch');if(f.id!=='dn'&&f.id!=='dmk')return;e.preventDefault();n.disabled=true;
+  try{if(f.id==='dn'){const mk=$('n-mk').value,r=await may('dangNhap',$('n-ten').value,mk);luuPhien(r.ma);if(r.doi)hopDoi(true,mk);else await vao()}
+    else{if($('n-m1').value!==$('n-m2').value)throw Error('Hai lần nhập mật khẩu mới không giống nhau.');const r=await may('doiMatKhau',phien,$('n-cu').value,$('n-m1').value);luuPhien(r.ma);bao('Đã đổi mật khẩu.');await vao()}
+  }catch(x){bao(x.message,true)}finally{n.disabled=false}});
+
+let dang=false;
+const lam=async(v,a,ok)=>{if(dang)return false;dang=true;try{const k=await goi(v,{ky:ui.ky,...a});if(ok)bao(typeof ok==='function'?ok(k):ok);return true}catch(e){bao(e.message||'Có lỗi, hãy thử lại.',true);return false}finally{dang=false}};
+const nhan=t=>`<span class="tt ${t.tt}">${t.khong?'Không phát sinh, ':''}${TT[t.tt]}</span>`,op=(ds,c,d)=>(d!=null?`<option value="">${d}</option>`:'')+ds.map(x=>`<option${x===c?' selected':''}>${esc(x)}</option>`).join('');
+const kyVN=k=>'Tháng '+ +k.slice(5)+'/'+k.slice(0,4),oN=(i,n,v,t='text',x='',c='')=>`<label for="f-${i}"${c?` class="${c}"`:''}>${n}<input id="f-${i}" type="${t}" value="${esc(v)}" ${x}></label>`;
+const bang=(co,ds,o='')=>`<table class="stack"><thead><tr>${co.map(x=>`<th${x[2]?' class="so"':''}>${x[0]}</th>`).join('')}</tr></thead><tbody>${ds.map(d=>`<tr>${co.map(x=>`<td data-l="${x[0]}"${x[2]?' class="so"':''}><span>${x[1](d)}</span></td>`).join('')}</tr>`).join('')}${o}</tbody></table>`;
+
+function bieu(){
+  const L=ui.loai,dv=ui.dv,d=S.dong.find(x=>x.id===ui.sua)||{},ng=`max="${cuoiKy(ui.ky)}"`;let h='';
+  if(L==='cay')h=oN('doan','Đoạn tuyến / vị trí thực hiện',d.doan,'text',`placeholder="Từ VT ... đến VT ..."`,'rong')+oN('ngay','Ngày thực hiện',d.ngay,'date',ng)+oN('phieu','Số PCT/LCT',d.phieu,'text',`placeholder="LCT1251/2026/${H.ma[dv]}"`)+oN('nguoi','Người / tổ thực hiện',d.nguoi)+oN('sl','Số lượng (cây)',d.sl,'text','inputmode="numeric"')+oN('loaicay','Loại cây / kích thước',d.loaicay)+oN('con','Còn tồn tại (cây)',d.con,'text','inputmode="numeric" placeholder="Để trống nếu không có"')+oN('ghichu','Ghi chú',d.ghichu);
+  if(L==='flycam')h=oN('doan','Tuyến / đoạn đường dây đã bay',d.doan,'text','placeholder="Từ VT ... đến VT ..."','rong')+oN('km','Chiều dài kiểm tra (km)',d.km==null?'':String(d.km).replace('.',','),'text','inputmode="decimal"')+oN('ghichu','Ghi chú',d.ghichu);
+  if(L==='tiepdia'){
+    const v=H.vt.find(x=>x.id===(d.vt||ui.vtri));
+    h=v?`<div class="rong"><b>${esc(v.ten)}</b><div class="mo">${esc(v.nhom)}. ${TINH[v.tt]}${v.gt!=null?', lần đo trước '+so(v.gt)+' Ω'+(v.ngay?' ngày '+esc(v.ngay):''):''}. Đạt khi không quá ${nguong(v.nhom)} Ω.</div></div>`
+      :oN('ten','Tên vị trí ngoài danh sách',d.ten,'text','','rong')+`<label for="f-nhom">Nhóm thiết bị<select id="f-nhom">${op([...CHINH,'Chống sét van','Cột/kim thu sét','Tụ bù trung áp'],d.nhom,'Chọn nhóm')}</select></label>`;
+    h+=oN('gt','Trị số đo được (Ω)',d.gt==null?'':String(d.gt).replace('.',','),'text','inputmode="decimal"')+oN('ngay','Ngày đo',d.ngay,'date',ng)+oN('bb','Số biên bản',d.bb)+oN('ghichu','Biện pháp khắc phục / ghi chú',d.ghichu);
+  }
+  const tieu=ui.sua?'Sửa dòng '+LOAI[L].toLowerCase():L==='tiepdia'?'Nhập kết quả đo':'Thêm dòng '+LOAI[L].toLowerCase();
+  return `<form class="hop" id="bm"><div class="hang gian"><h2>${tieu}</h2>${ui.sua||L==='tiepdia'?'':'<button type="button" data-act="mo-dan">Dán nhiều dòng từ Excel</button>'}</div><div class="bieu">${h}</div><div class="hang"><button class="ch">${ui.sua?'Lưu thay đổi':'Lưu dòng này'}</button>${ui.sua||L==='tiepdia'?'<button type="button" data-act="thoi-sua">Thôi</button>':''}</div></form>`;
+}
+const soThuc=x=>x?+x.replace(/\s/g,'').replace(',','.'):NaN;
+function docForm(){
+  const v=i=>chuan($('f-'+i)?.value),c=S.dong.find(x=>x.id===ui.sua),L=ui.loai,d={loai:L,ghichu:v('ghichu')};if(c)d.id=c.id;
+  if(L==='cay')Object.assign(d,{doan:v('doan'),ngay:v('ngay'),phieu:v('phieu'),nguoi:v('nguoi'),sl:v('sl'),loaicay:v('loaicay'),con:v('con')});
+  if(L==='flycam')Object.assign(d,{doan:v('doan'),km:soThuc(v('km'))});
+  if(L==='tiepdia'){Object.assign(d,{vt:c?c.vt:ui.vtri==='ngoai'?null:ui.vtri,gt:soThuc(v('gt')),ngay:v('ngay'),bb:v('bb')});if(!d.vt)Object.assign(d,{ten:v('ten'),nhom:v('nhom')})}
+  return d;
+}
+/* Tách ô dán từ Excel, giữ được ô có xuống dòng nằm trong dấu nháy */
+function tachO(t){const R=[[]];let o='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){o+='"';i++}else q=false}else o+=c}else if(c==='"'&&!o)q=true;else if(c==='\t'){R.at(-1).push(o);o=''}else if(c==='\n'){R.at(-1).push(o);o='';R.push([])}else if(c!=='\r')o+=c}R.at(-1).push(o);return R.map(r=>r.map(chuan)).filter(r=>r.some(Boolean))}
+const docNgay=x=>{const m=(x||'').match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+function docDan(t){
+  const L=ui.loai,dv=ui.dv;
+  return tachO(t).filter(c=>!/^(stt|đoạn tuyến|tuyến \/|tên vị trí)/i.test(c[0])).map(c=>{
+    let d={loai:L},loi=[];
+    if(L==='cay')Object.assign(d,{doan:c[0],ngay:docNgay(c[1]),phieu:c[2]||'',nguoi:c[3]||'',sl:c[4]||'',loaicay:c[5]||'',ghichu:c[6]||'',con:c[7]||''});
+    if(L==='flycam')Object.assign(d,{doan:c[0],km:soThuc(c[1]),ghichu:c[2]||''});
+    if(L==='tiepdia'){
+      const k=H.vt.filter(v=>v.dv===dv&&v.ten.toLowerCase()===(c[0]||'').toLowerCase());
+      Object.assign(d,{vt:k[0]?.id,ten:c[0],gt:soThuc(c[1]),ngay:docNgay(c[2]),bb:c[3]||'',ghichu:c[4]||''});
+      if(!k.length)loi.push('không có vị trí này trong danh sách cần xử lý');if(k.length>1)loi.push('tên này có ở '+k.length+' nhóm thiết bị, cần nhập từng dòng');
+    }
+    if(!loi.length)loi=kiemTra(dv,ui.ky,d);return{c,d,loi};
+  });
+}
+function khungDan(){
+  const k=ui.dan.kq,ok=k?.filter(x=>!x.loi.length).length;
+  return `<section class="hop"><div class="hang gian"><h2>Dán ${LOAI[ui.loai].toLowerCase()} từ Excel</h2><button type="button" data-act="dong-dan">Quay lại</button></div><p>Trong Excel, chọn các ô theo đúng thứ tự cột: <b>${COT[ui.loai].join(' | ')}</b>. Bấm Ctrl+C rồi dán vào ô dưới.</p>
+  <label for="f-dan">Nội dung dán<textarea id="f-dan" rows="6">${esc(ui.dan.txt)}</textarea></label><div class="hang"><button type="button" class="ch" data-act="kiem-dan">Kiểm tra</button><button type="button" data-act="vidu">Điền ví dụ</button></div>
+  ${k?`<div class="bao ${ok===k.length?'tot':''}">${ok} dòng hợp lệ, ${k.length-ok} dòng có lỗi. Dòng lỗi sẽ không được lưu.</div>${bang([['Dòng',x=>k.indexOf(x)+1],['Nội dung',x=>esc(x.c.filter(Boolean).join(', '))],['Kết quả',x=>x.loi.length?'<b>Lỗi:</b> '+esc(x.loi.join('; ')):'Hợp lệ']],k)}<div><button type="button" class="ch" data-act="luu-dan"${ok?'':' disabled'}>Lưu ${ok} dòng hợp lệ</button></div>`:''}</section>`;
+}
+function bangDong(dv,loai,sua){
+  const ds=dongCua(dv,ui.ky,loai).sort((a,b)=>(b.ngay||'').localeCompare(a.ngay||''));if(!ds.length)return '<p class="mo">Chưa có dòng nào trong tháng này.</p>';
+  const co={cay:[['Đoạn tuyến',d=>esc(d.doan)],['Ngày',d=>ngayVN(d.ngay)],['PCT/LCT',d=>esc(d.phieu)||'<b>Chưa có</b>'],['Số cây',d=>so(d.sl),1],['Loại cây',d=>esc(d.loaicay)],['Còn tồn tại',d=>+d.con?`<b>${d.con} cây</b>`:d.con==null?'-':'Không']],
+    flycam:[['Tuyến / đoạn',d=>esc(d.doan)],['Km',d=>so(d.km),1],['Ghi chú',d=>esc(d.ghichu)]],
+    tiepdia:[['Vị trí',d=>esc(d.ten)],['Nhóm',d=>esc(d.nhom)],['Ngày đo',d=>ngayVN(d.ngay)],['Trị số',d=>so(d.gt)+' Ω'],['Kết quả',d=>d.gt>nguong(d.nhom)?`<b>Không đạt</b> (trên ${nguong(d.nhom)} Ω)`:'Đạt'],['Biên bản',d=>esc(d.bb)],['Ghi chú',d=>esc(d.ghichu)]]}[loai];
+  if(sua)co.push(['Thao tác',d=>`<span class="hang"><button type="button" class="nho" data-act="sua" data-id="${d.id}">Sửa</button><button type="button" class="nho" data-act="huy" data-id="${d.id}">${ui.hoi===d.id?'Bấm lần nữa để hủy':'Hủy'}</button></span>`]);
+  return bang(co,ds);
+}
+const maTM=dv=>dv==='XNLĐ Cao thế'?'XNLĐCT':H.ma[dv];
+function minhChung(dv,loai,sua){
+  if(cu(ui.ky))return '';
+  const m=mcCua(dv,ui.ky,loai),tm=S.tm[loai],ng=[...new Set(dongCua(dv,ui.ky,loai).map(d=>d.ngay).filter(Boolean))].sort(),nam=ui.ky.slice(0,4),g=`${maTM(dv)} ${TEN_TM[loai]}`;
+  return `<section class="hop" id="mc"><div class="hang gian"><h2>Ảnh minh chứng ${LOAI[loai].toLowerCase()}</h2><span class="tt ${m?'duyet':'gui'}">${m?'Đã có minh chứng':'Chưa có minh chứng'}</span></div>
+  <div><div>${sua?'Bước 1. Chép ảnh hiện trường vào máy chủ nội bộ':'Nơi đặt ảnh trên máy chủ nội bộ'}</div>${tm?`<div class="duong">${esc(tm)}</div><div class="mo">Thư mục của đơn vị: ${esc(g)} ${nam} / ${esc(g)} tháng ${ui.ky.slice(5)}.${nam}</div>`:'<div class="bao">Phòng Kỹ thuật chưa khai báo thư mục máy chủ cho hạng mục này.</div>'}</div>${tm?'<div><button type="button" class="nho" data-act="chep">Sao chép địa chỉ</button></div>':''}
+  ${sua?`<div><label for="f-mc">Bước 2. Chụp màn hình thư mục đã có ảnh rồi tải lên, hoặc bấm Ctrl+V để dán ảnh vừa chụp<input id="f-mc" type="file" accept="image/*"></label></div>`:''}
+  ${m?`<div class="mc"><button type="button" data-act="phong" data-id="${loai}" aria-label="Xem lớn ảnh minh chứng">${m.anh?`<img src="${m.anh}" alt="Ảnh chụp màn hình thư mục ${LOAI[loai].toLowerCase()} của ${esc(dv)}">`:'<span class="xemanh">Xem ảnh đã tải lên</span>'}</button><div><b>Tải lên lúc ${new Date(m.luc).toLocaleString('vi-VN')}</b><div class="mo">Bấm vào ảnh để xem lớn.${sua?' Chọn ảnh khác để thay.':''}</div></div></div>`:''}
+  ${ng.length?`<p class="mo">Các ngày có khối lượng để đối chiếu với thư mục ảnh: ${ng.map(x=>x.slice(8)+'/'+x.slice(5,7)).join(', ')}</p>`:''}</section>`;
+}
+async function nhanAnh(f){
+  if(!f||!f.type.startsWith('image/'))return bao('Tệp này không phải ảnh.',true);
+  const loai=ui.loai,ky=ui.ky,b=new Uint8Array(await f.arrayBuffer());let h=2166136261;for(const x of b)h=Math.imul(h^x,16777619)>>>0;
+  const url=URL.createObjectURL(f),im=new Image();im.src=url;try{await im.decode()}catch{return bao('Không đọc được ảnh này, hãy chụp lại.',true)}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  if(im.naturalWidth<400)return bao('Ảnh quá nhỏ, không đọc được tên thư mục.',true);
+  const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  if(loai!==ui.loai||ky!==ui.ky)return;
+  if(await lam('mc',{loai,anh:c.toDataURL('image/jpeg',.8),bam:h+'-'+b.length},'Đã tải ảnh minh chứng.')){const v=[...document.querySelectorAll('#bm [id^="f-"]')].map(e=>[e.id,e.value]);ve();for(const[i,t]of v)if($(i))$(i).value=t;$('mc')?.scrollIntoView({block:'nearest'})}
+}
+const oBay=()=>{const b=bayCua(ui.dv,ui.ky);return `<section class="hop"><h2>Thông tin chung về flycam trong tháng</h2><div class="bieu"><label for="f-btt">Tình trạng<select id="f-btt">${op(['Đã thực hiện','Chưa thực hiện','Thiết bị hỏng'],b.tt||'Đã thực hiện')}</select></label>${oN('banh','Tổng số ảnh, video (file)',b.anh,'text','inputmode="numeric"')}${oN('bvb','Số, ngày văn bản báo cáo',b.vb)}</div><div><button type="button" class="ch" data-act="luu-bay">Lưu thông tin chung</button></div></section>`};
+function dsVT(dv,sua){
+  const L=ui.loc,all=H.vt.filter(v=>v.dv===dv).map(v=>({...v,nay:tinhVT(v,ui.ky)})).filter(v=>v.nay!=='dat'),q=chuan(L.tim).toLowerCase();
+  const ds=all.filter(v=>(!L.tt||v.nay===L.tt)&&(!L.nhom||(L.nhom==='chinh'?CHINH.includes(v.nhom):v.nhom===L.nhom))&&(!q||v.ten.toLowerCase().includes(q))),nh=[...new Set(all.map(v=>v.nhom))];
+  if(!H.tq[dv])return '<section class="hop"><p>Đơn vị này chưa có danh mục tiếp địa trong file tổng hợp.</p></section>';
+  const co=[['Vị trí',v=>esc(v.ten)],['Nhóm',v=>esc(v.nhom)],['Tình trạng',v=>TINH[v.nay]],['Trị số gần nhất',v=>{const d=doVT(v.id,ui.ky);return d?so(d.gt)+' Ω':v.gt!=null?so(v.gt)+' Ω':'-'},1]];if(sua)co.push(['Thao tác',v=>`<button type="button" class="nho" data-act="do" data-id="${v.id}">Nhập kết quả</button>`]);
+  return `<section class="hop"><div class="hang gian"><h2>${so(all.length)} vị trí tiếp địa cần xử lý</h2>${sua?'<div class="hang"><button type="button" data-act="mo-dan">Dán nhiều dòng từ Excel</button><button type="button" data-act="do" data-id="ngoai">Vị trí ngoài danh sách</button></div>':''}</div>
+  <div class="bieu"><label for="l-tt">Tình trạng<select id="l-tt"><option value="">Tất cả</option>${Object.keys(TINH).map(k=>`<option value="${k}"${L.tt===k?' selected':''}>${TINH[k]} (${all.filter(v=>v.nay===k).length})</option>`).join('')}</select></label><label for="l-nhom">Nhóm thiết bị<select id="l-nhom"><option value="">Tất cả</option><option value="chinh"${L.nhom==='chinh'?' selected':''}>Thiết bị chính</option>${op(nh,L.nhom)}</select></label><label for="l-tim">Tìm tên vị trí<input id="l-tim" value="${esc(L.tim)}"></label></div>
+  ${ds.length?bang(co,ds.slice(0,ui.hien)):'<p class="mo">Không có vị trí nào khớp.</p>'}${ds.length>ui.hien?`<div class="hang"><button type="button" data-act="them">Hiện thêm</button><span class="mo">Đang hiện ${ui.hien}/${so(ds.length)}</span></div>`:''}</section>`;
+}
+const tabs=dv=>`<div class="tab">${Object.keys(LOAI).map(l=>`<button type="button" data-act="loai" data-id="${l}" aria-pressed="${l===ui.loai}">${LOAI[l]}${dv?` (${dongCua(dv,ui.ky,l).length})`:''}</button>`).join('')}</div>`;
+const khungTra=dv=>`<label for="f-lydo">Lý do trả lại<input id="f-lydo" value=""></label><div class="hang"><button type="button" class="ch" data-act="tra" data-id="${dv}">Trả lại đơn vị</button><button type="button" data-act="thoi-tra">Thôi</button></div>`;
+const baSo=T=>`<div class="ba"><div><div class="to">${so(T.cay)}</div>cây đã chặt, tỉa${T.con?`, còn tồn tại ${T.con} cây`:''}</div><div><div class="to">${so(T.km)} km</div>đường dây kiểm tra bằng flycam</div>${T.tongTB?`<div><div class="to">${so(T.da)}/${so(T.tongTB)}</div>thiết bị chính đã đo tiếp địa, ${so(T.vuot)} vị trí vượt ngưỡng</div>`:''}</div>`;
+const chiTiet=dv=>`<section class="hop"><h2>${LOAI[ui.loai]} trong tháng</h2>${bangDong(dv,ui.loai,false)}</section>${minhChung(dv,ui.loai,false)}${ui.loai==='tiepdia'?dsVT(dv,false):''}`;
+function trangDonVi(u){
+  const dv=u.dv,t=tth(dv,ui.ky),cb=canhBao(dv,ui.ky),sua=u.vt==='nhap'&&suaDuoc(t.tt),L=ui.loai,co=Object.keys(LOAI).some(l=>dongCua(dv,ui.ky,l).length);let nut='';
+  if(sua)nut=`<button type="button" class="ch" data-act="gui">${co?'Gửi duyệt':'Báo không phát sinh'} ${kyVN(ui.ky).toLowerCase()}</button>`;
+  if(u.vt==='lanhdao'&&t.tt==='gui')nut=ui.tra?khungTra(dv):'<div class="hang"><button type="button" class="ch" data-act="xacnhan">Xác nhận, gửi Phòng Kỹ thuật</button><button type="button" data-act="mo-tra">Trả lại người nhập</button></div>';
+  return `<section class="hop"><div class="hang gian"><h2>${esc(dv)}, ${kyVN(ui.ky).toLowerCase()}</h2>${cu(ui.ky)?'<span class="tt">Lấy từ file tổng hợp cũ</span>':nhan(t)}</div>${t.tt==='tralai'?`<div class="bao loi">Lý do trả lại: ${esc(t.lyDo)}</div>`:''}${baSo(tong(dv,ui.ky))}${cb.length?`<div class="bao">Cần xem lại: ${esc(cb.join('; '))}.</div>`:''}${nut?`<div>${nut}</div>`:''}</section>${tabs(dv)}`
+  +(sua?(ui.dan?khungDan():(L==='flycam'?oBay():'')+(L!=='tiepdia'||ui.vtri||ui.sua?bieu():'')+`<section class="hop"><h2>${LOAI[L]} đã nhập</h2>${bangDong(dv,L,true)}</section>`+minhChung(dv,L,true)+(L==='tiepdia'?dsVT(dv,true):'')):chiTiet(dv))+nhatKy(dv);
+}
+function nhatKy(dv){const ds=S.log.filter(x=>!dv||x.dv===dv).slice(0,50);return `<section class="hop"><div class="hang gian"><h2>Nhật ký thay đổi</h2><button type="button" data-act="nhatky">${ui.nhatky?'Ẩn':'Xem'}</button></div>${ui.nhatky?(ds.length?bang([['Lúc',x=>new Date(x.luc).toLocaleString('vi-VN')],['Người',x=>esc(x.ai)],['Kỳ',x=>kyVN(x.ky)],['Nội dung',x=>esc(x.nd)]],ds):'<p class="mo">Chưa có thay đổi nào từ khi bắt đầu thử.</p>'):''}</section>`}
+/* Bảng theo dõi giống file tổng hợp: đơn vị theo tháng */
+function maTran(loai){
+  if(loai==='tiepdia'){const R=DV.filter(d=>H.tq[d]).map(dv=>({dv,...tong(dv,ui.ky)})),T=k=>R.reduce((s,r)=>s+r[k],0);return{cot:['Đơn vị','Tổng thiết bị','Đã đo','Chưa đo','% đã đo','Vượt ngưỡng','Bất thường','Đo trước 2023','Đo trong tháng'],dong:R.map(r=>[r.dv,r.tongTB,r.da,r.tongTB-r.da,r.da/r.tongTB*100,r.vuot,r.hong,r.cu,r.do]),tong:['Tổng cộng',T('tongTB'),T('da'),T('tongTB')-T('da'),T('da')/T('tongTB')*100,T('vuot'),T('hong'),T('cu'),T('do')]}}
+  const k=loai==='cay'?'cay':'km',th=[...KY].reverse().filter(x=>x<=ui.ky&&x.slice(0,4)===ui.ky.slice(0,4)&&(loai==='cay'||x>='2026-08')),R=DV.map(dv=>{const v=th.map(x=>tong(dv,x)[k]);if(loai==='cay'&&ui.ky.startsWith('2026'))v.unshift(H.t45[dv]);return[dv,...v,v.reduce((a,b)=>a+b,0)]});
+  return{cot:['Đơn vị',...(loai==='cay'&&ui.ky.startsWith('2026')?['T4+T5']:[]),...th.map(x=>'T'+ +x.slice(5)),'Lũy kế'],dong:R,tong:['Tổng cộng',...R[0].slice(1).map((_,i)=>R.reduce((s,r)=>s+r[i+1],0))]};
+}
+function trangPKT(){
+  const R=DV.map(dv=>{const co=Object.keys(LOAI).some(l=>dongCua(dv,ui.ky,l).length);return{dv,...tong(dv,ui.ky),t:tth(dv,ui.ky),co,cb:canhBao(dv,ui.ky)}}),cg=k=>R.reduce((s,r)=>s+r[k],0);
+  const x=ui.xem&&R.find(r=>r.dv===ui.xem);
+  if(x)return `<div><button type="button" data-act="ve">Về trang tổng quan</button></div><section class="hop"><div class="hang gian"><h2>${esc(x.dv)}, ${kyVN(ui.ky).toLowerCase()}</h2>${cu(ui.ky)?'<span class="tt">Lấy từ file tổng hợp cũ</span>':nhan(x.t)}</div>${baSo(x)}${x.cb.length?`<div class="bao">Cần xem lại: ${esc(x.cb.join('; '))}.</div>`:''}${cu(ui.ky)?'':ui.tra?khungTra(x.dv):`<div class="hang">${x.t.tt==='xacnhan'?`<button type="button" class="ch" data-act="duyet" data-id="${x.dv}">Duyệt và khóa</button>`:''}${x.t.tt==='xacnhan'||x.t.tt==='duyet'?`<button type="button" data-act="mo-tra">${x.t.tt==='duyet'?'Mở khóa, trả lại':'Trả lại'}</button>`:''}</div>`}</section>${tabs(x.dv)}${chiTiet(x.dv)}${nhatKy(x.dv)}`;
+  const bd=(ten,s,phu,k,f=so)=>{const D=R.filter(r=>k!=='pt'||r.tongTB).map(r=>({dv:r.dv,v:k==='pt'?r.da/r.tongTB*100:r[k]})),m=k==='pt'?100:Math.max(1,...D.map(r=>r.v));return `<section class="hop"><h2>${ten}</h2><div><div class="to">${s}</div>${phu}</div><div>${D.map(r=>`<div class="thanh"><span>${esc(r.dv)}</span><i style="width:${r.v/m*100}%"></i><span class="so">${f(r.v)}</span></div>`).join('')}</div></section>`};
+  const M=maTran(ui.loai),fm=(v,i)=>i===0?esc(v):so(v,ui.loai==='flycam'?2:1),xong=R.filter(r=>r.t.tt==='duyet').length;
+  return `<div class="ba">${bd('Chặt, tỉa cây',so(cg('cay')),'cây trong tháng'+(cg('con')?`, còn tồn tại ${so(cg('con'))} cây`:''),'cay')}${bd('Bay flycam',so(cg('km'))+' km',`trong tháng, ${so(cg('anh'))} ảnh và video`,'km')}${bd('Đo tiếp địa',so(cg('da')/cg('tongTB')*100,1)+'%',`đã đo ${so(cg('da'))}/${so(cg('tongTB'))} thiết bị chính, ${so(cg('vuot'))} vị trí vượt ngưỡng`,'pt',v=>so(v,1)+'%')}</div>
+  <section class="hop"><div class="hang gian"><h2>${cu(ui.ky)?'Số liệu từ file tổng hợp cũ':`Đã duyệt ${xong}/${DV.length} đơn vị`}</h2><button type="button" class="ch" data-act="xuat" id="xuat">Xuất Excel</button></div>${bang([['Đơn vị',r=>`<b>${esc(r.dv)}</b>`],['Cây',r=>so(r.cay),1],['Flycam (km)',r=>so(r.km),1],['Vị trí đo',r=>r.do,1],['Trạng thái',r=>cu(ui.ky)?(r.co?'Có số liệu':'<span class="tt chua">Không có số liệu</span>'):r.co||r.t.tt!=='nhap'?nhan(r.t):'<span class="tt chua">Chưa nhập</span>'],['Minh chứng',r=>{if(cu(ui.ky))return'-';const c=Object.keys(LOAI).filter(l=>dongCua(r.dv,ui.ky,l).length);return c.length?`${c.filter(l=>mcCua(r.dv,ui.ky,l)).length}/${c.length}`:'-'}],['Cần xem lại',r=>esc(r.cb.join('; '))||'Không có'],['Chi tiết',r=>`<button type="button" class="nho" data-act="xem" data-id="${r.dv}">Xem</button>`]],R)}</section>
+  ${tabs()}<section class="hop"><h2>Theo dõi ${LOAI[ui.loai].toLowerCase()} đến ${kyVN(ui.ky).toLowerCase()}</h2><div class="scroll"><table style="min-width:${ui.loai==='tiepdia'?860:640}px"><thead><tr>${M.cot.map((c,i)=>`<th${i?' class="so"':''}>${c}</th>`).join('')}</tr></thead><tbody>${[...M.dong,M.tong].map((r,j)=>`<tr${j===M.dong.length?' style="font-weight:700"':''}>${r.map((v,i)=>`<td${i?' class="so"':' class="name"'}>${fm(v,i)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+  <section class="hop"><div class="hang gian"><h2>Thư mục ảnh trên máy chủ nội bộ</h2><button type="button" data-act="mo-tm">${ui.tm?'Ẩn':'Khai báo'}</button></div>${ui.tm?`<p>Địa chỉ khai báo ở đây sẽ hiện cho tất cả đơn vị.</p>${Object.keys(LOAI).map(l=>oN('tm-'+l,LOAI[l],S.tm[l])).join('')}<div><button type="button" class="ch" data-act="luu-tm">Lưu địa chỉ</button></div>`:''}</section>${nhatKy()}`;
+}
+function ve(){$('ky').value=ui.ky;const u=U();$('phu').textContent=u.ten;$('m').innerHTML=u.vt==='pkt'?trangPKT():trangDonVi(u)}
+async function xuat(){
+  const tai={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
+  if(!window.XLSX)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';e.onload=ok;e.onerror=()=>no(Error('không tải được thư viện Excel'));document.head.append(e)});
+  const W=XLSX.utils.book_new(),v={style:'thin',color:{rgb:'000000'}},them=(ten,aoa)=>{const w=XLSX.utils.aoa_to_sheet(aoa);w['!cols']=aoa[0].map((_,i)=>({wch:Math.min(50,Math.max(...aoa.map(r=>String(r[i]??'').length))+3)}));for(const k in w)if(k[0]!=='!')w[k].s={font:{name:'Times New Roman',sz:12,bold:/^[A-Z]+1$/.test(k)},alignment:{vertical:'center',wrapText:true},border:{top:v,bottom:v,left:v,right:v}};XLSX.utils.book_append_sheet(W,w,ten)};
+  const gon=x=>typeof x==='number'?+x.toFixed(2):x;for(const l in LOAI){const m=maTran(l);them('TH '+{cay:'chặt cây',flycam:'flycam',tiepdia:'tiếp địa'}[l],[m.cot,...m.dong,m.tong].map(r=>r.map(gon)))}
+  const ds=l=>DV.flatMap(d=>dongCua(d,ui.ky,l));
+  them('CT chặt cây',[['Đơn vị','Đoạn tuyến / Vị trí thực hiện','Ngày thực hiện','Số PCT/LCT','Người / Tổ thực hiện','Số lượng (cây)','Loại cây / kích thước','Còn tồn tại','Ghi chú'],...ds('cay').map(d=>[d.dv,d.doan,ngayVN(d.ngay),d.phieu,d.nguoi||'',+d.sl,d.loaicay,d.con??'',d.ghichu||''])]);
+  them('CT flycam',[['Đơn vị','Tuyến / Đoạn đường dây kiểm tra','Chiều dài (km)','Ghi chú'],...ds('flycam').map(d=>[d.dv,d.doan,d.km,d.ghichu||''])]);
+  them('CT tiếp địa',[['Đơn vị','Vị trí đo','Nhóm thiết bị','Trị số (Ω)','Ngày đo','Kết quả','Số biên bản','Ghi chú'],...ds('tiepdia').map(d=>[d.dv,d.ten,d.nhom,d.gt,ngayVN(d.ngay),d.gt>nguong(d.nhom)?'Không đạt':'Đạt',d.bb,d.ghichu])]);
+  await tai.save({filename:`${ui.ky}-khoi-luong-ky-thuat.xlsx`,data:new Blob([XLSX.write(W,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});bao('Đã xuất tệp Excel.');
+}
+const VD={cay:(m,k)=>`Từ VT mẫu 1 đến VT mẫu 5\t05/${k}\tLCT số: 1251/2026/${m}\tTổ 1\t12\tKeo\t\t0\nTừ VT mẫu 8 đến VT mẫu 9\t06/${k}\t1252/2026/${m}\tTổ 2\t7\tTre, trúc\tHộ dân chưa đồng ý\t3\nTừ VT mẫu 9 đến VT mẫu 10\t07/${k}\tLCT 88/2026/ĐLKHAC\tTổ 2\t5\tGỗ tạp`,flycam:()=>'Từ VT mẫu 1 đến VT mẫu 20\t3,5\nTừ VT mẫu 30 đến VT mẫu 45\t2,1\tKhó di chuyển',tiepdia:(m,k)=>{const v=H.vt.filter(x=>x.dv===ui.dv&&!doVT(x.id));return `${v[0]?.ten}\t${nguong(v[0]?.nhom)-2}\t05/${k}\t01/BB\tĐã đóng thêm cọc\nVị trí không có\t8\t05/${k}`}};
+const xoaTam=()=>Object.assign(ui,{sua:null,dan:null,xem:null,tra:null,hoi:null,vtri:null,hien:30}),veForm=()=>{ve();($('bm')||$('f-dan'))?.scrollIntoView({block:'start'})};
+const viecLam={
+  'mo-doi'(){hopDoi(false)},'thoi-doi'(){ve()},thoat(){const x=phien;dangNhapLai('Đã đăng xuất.');may('dangXuat',x).catch(()=>{})},
+  loai(id){const x=ui.xem;xoaTam();ui.xem=x;ui.loai=id;ve()},
+  sua(id){Object.assign(ui,{sua:id,dan:null,vtri:null});veForm()},'thoi-sua'(){ui.sua=ui.vtri=null;ve()},do(id){Object.assign(ui,{vtri:id,sua:null});veForm();$('f-ten')?.focus()||$('f-gt')?.focus()},them(){ui.hien+=50;ve()},
+  async huy(id){if(ui.hoi!==id){ui.hoi=id;ve();document.querySelector(`[data-act=huy][data-id="${id}"]`)?.focus();return}ui.hoi=null;if(ui.sua===id)ui.sua=null;await lam('huy',{id},'Đã hủy dòng. Nhật ký vẫn giữ lại nội dung.');ve()},
+  'mo-dan'(){ui.dan={txt:''};ve()},'dong-dan'(){ui.dan=null;ve()},vidu(){const t=VD[ui.loai](H.ma[ui.dv],ui.ky.slice(5)+'/'+ui.ky.slice(0,4));ui.dan={txt:t,kq:docDan(t)};ve()},
+  'kiem-dan'(){const t=$('f-dan').value;if(!t.trim())return bao('Chưa có nội dung để kiểm tra.',true);ui.dan={txt:t,kq:docDan(t)};ve()},async 'luu-dan'(){if(await lam('luuNhieu',{ds:ui.dan.kq.filter(x=>!x.loi.length).map(x=>x.d)},n=>`Đã lưu ${n} dòng.`)){ui.dan=null;ve()}},
+  async 'luu-bay'(){if(await lam('bay',{v:{tt:$('f-btt').value,anh:chuan($('f-banh').value),vb:chuan($('f-bvb').value)}},'Đã lưu thông tin chung.'))ve()},
+  async gui(){if(await lam('gui',{},'Đã gửi. Lãnh đạo đơn vị sẽ xác nhận tiếp.')){xoaTam();ve()}},async xacnhan(){await lam('xacnhan',{},'Đã xác nhận, chuyển Phòng Kỹ thuật.');ve()},async duyet(dv){await lam('duyet',{dv},'Đã duyệt và khóa số liệu của '+dv+'.');ve()},
+  'mo-tra'(){ui.tra=true;ve();$('f-lydo').focus()},'thoi-tra'(){ui.tra=null;ve()},async tra(dv){if(await lam('tralai',{dv,lyDo:$('f-lydo').value},'Đã trả lại, đơn vị sửa được ngay.')){ui.tra=null;ve()}},
+  xem(dv){ui.xem=dv;ui.hien=30;ve();scrollTo(0,0)},ve(){ui.xem=ui.tra=null;ve()},nhatky(){ui.nhatky=!ui.nhatky;ve()},
+  'mo-tm'(){ui.tm=!ui.tm;ve()},async 'luu-tm'(){if(await lam('thumuc',{v:Object.fromEntries(Object.keys(LOAI).map(l=>[l,$('f-tm-'+l).value]))},'Đã lưu địa chỉ thư mục.'))ve()},
+  async phong(l){const dv=ui.vt==='pkt'?ui.xem:ui.dv,m=mcCua(dv,ui.ky,l);try{m.anh=await layAnh(m,dv,l)}catch(e){return bao(e.message,true)}$('lon').querySelector('img').src=m.anh;$('lon').showModal()},'dong-lon'(){$('lon').close()},
+  chep(){const t=document.createElement('textarea');t.value=S.tm[ui.loai];document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();bao(ok?'Đã sao chép địa chỉ.':'Trình duyệt không cho sao chép, hãy bôi đen địa chỉ để chép tay.',!ok)},xuat(){xuat().catch(e=>bao('Chưa xuất được: '+(e.message||'thử lại sau'),true))}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&H)viecLam[b.dataset.act](b.dataset.id)});
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!=='bm')return;if(await lam('luu',{d:docForm()},ui.sua?'Đã lưu thay đổi.':'Đã lưu dòng.')){ui.sua=ui.vtri=null;ve()}});
+document.addEventListener('change',e=>{const t=e.target,v=t.value;
+  if(t.id==='f-mc'){nhanAnh(t.files[0]);return}
+  if(t.id==='ky'){const x=ui.xem;xoaTam();ui.xem=x;ui.ky=v;ve()}
+  else if(/^l-/.test(t.id)){ui.loc[t.id.slice(2)]=v;ui.hien=30;ve()}
+});
+document.addEventListener('paste',e=>{if(ui.vt!=='nhap'||!$('f-mc'))return;const f=[...e.clipboardData.files].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();nhanAnh(f)}});
+try{phien=sessionStorage.getItem('phien')||''}catch{}
+phien?vao().catch(e=>{if(phien)dangNhapLai(e.message)}):dangNhapLai();
+}
+</script></body></html>
